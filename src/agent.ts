@@ -5,6 +5,7 @@ export const VOICEMAIL_SYSTEM_PROMPT =
   'If you reach voicemail, leave a clear, concise message with your ' +
   'purpose and a callback number. Be professional and friendly.';
 
+export const LLM_MODEL = 'gpt-4o';
 export const DEFAULT_VOICE_ID = '11labs-Adrian';
 
 export interface AgentConfig {

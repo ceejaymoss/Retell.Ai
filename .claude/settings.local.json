@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(ls -la \"/c/Users/cjmou/velocity/R&D/Retell.Ai/.worktrees/demo-implementation/\")",
+      "Bash(cat:*)",
+      "Bash(npx jest:*)",
+      "Bash(ls -la \"/c/Users/cjmou/velocity/R&D/Retell.Ai/.worktrees/demo-implementation/node_modules/.bin/\")",
+      "Bash(node \"./node_modules/.bin/jest\")",
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__plugin_context7_context7__query-docs",
+      "Bash(find \"C:/Users/cjmou/velocity/R&D/Retell.Ai/.worktrees/demo-implementation/node_modules/retell-sdk\" -name *.d.ts)",
+      "Bash(find \"C:/Users/cjmou/velocity/R&D/Retell.Ai/.worktrees/demo-implementation/node_modules/retell-sdk\" -name *agent* -type f)",
+      "Bash(npm install:*)",
+      "Bash(node ./node_modules/jest/bin/jest.js tests/agent.test.ts)"
+    ]
+  }
+}
