@@ -1,17 +1,16 @@
-import { createOrGetAgent, getAgentConfig } from '../src/agent';
+import { getAgentConfig, VOICEMAIL_SYSTEM_PROMPT, DEFAULT_VOICE_ID } from '../src/agent';
 
 describe('agent', () => {
   test('getAgentConfig returns valid agent configuration', () => {
     const config = getAgentConfig();
     expect(config.agent_name).toBeDefined();
-    expect(config.llm_config).toBeDefined();
-    expect(config.llm_config.model).toBe('gpt-4');
-    expect(config.llm_config.system_prompt).toContain('voicemail');
+    expect(config.system_prompt).toContain('voicemail');
+    expect(config.system_prompt).toBe(VOICEMAIL_SYSTEM_PROMPT);
   });
 
-  test('getAgentConfig sets correct voice settings', () => {
+  test('getAgentConfig sets correct voice and prompt', () => {
     const config = getAgentConfig();
-    expect(config.voice_id).toBeDefined();
-    expect(typeof config.voice_id).toBe('string');
+    expect(config.voice_id).toBe(DEFAULT_VOICE_ID);
+    expect(typeof config.system_prompt).toBe('string');
   });
 });

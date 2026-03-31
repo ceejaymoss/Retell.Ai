@@ -1,35 +1,33 @@
 import Retell from 'retell-sdk';
 
+export const VOICEMAIL_SYSTEM_PROMPT =
+  'You are an AI assistant designed to handle voicemail messages. ' +
+  'If you reach voicemail, leave a clear, concise message with your ' +
+  'purpose and a callback number. Be professional and friendly.';
+
+export const DEFAULT_VOICE_ID = '11labs-Adrian';
+
 export interface AgentConfig {
   agent_name: string;
-  llm_config: {
-    model: string;
-    system_prompt: string;
-  };
   voice_id: string;
+  system_prompt: string;
 }
 
 export function getAgentConfig(): AgentConfig {
   return {
     agent_name: 'Voicemail Demo Agent',
-    llm_config: {
-      model: 'gpt-4',
-      system_prompt:
-        'You are an AI assistant designed to handle voicemail messages. ' +
-        'If you reach voicemail, leave a clear, concise message with your ' +
-        'purpose and a callback number. Be professional and friendly.',
-    },
-    voice_id: 'default_male',
+    voice_id: DEFAULT_VOICE_ID,
+    system_prompt: VOICEMAIL_SYSTEM_PROMPT,
   };
 }
 
 export async function createOrGetAgent(
   client: InstanceType<typeof Retell>,
+  llmId: string,
   existingAgentId?: string
 ): Promise<string> {
   if (existingAgentId) {
     try {
-      // Verify agent exists
       await client.agent.retrieve(existingAgentId);
       return existingAgentId;
     } catch (e) {
@@ -40,6 +38,14 @@ export async function createOrGetAgent(
   }
 
   const config = getAgentConfig();
-  const agent = await client.agent.create(config as never);
+  const agent = await client.agent.create({
+    response_engine: {
+      llm_id: llmId,
+      type: 'retell-llm' as const,
+    },
+    voice_id: config.voice_id,
+    agent_name: config.agent_name,
+  } as Retell.AgentCreateParams);
+
   return agent.agent_id;
 }
